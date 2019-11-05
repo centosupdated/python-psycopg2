@@ -261,9 +261,9 @@ cp -pr ZPsycopgDA/* %{buildroot}%{ZPsycopgDAdir}
 
 
 %changelog
-* Wed Apr 03 2019 Tomas Orsava <torsava@redhat.com> - 2.7.5-7
-- Bumping due to problems with modular RPM upgrade path (#1695587)
-- Related: rhbz#1693974
+* Thu Apr 25 2019 Tomas Orsava <torsava@redhat.com> - 2.7.5-7
+- Bumping due to problems with modular RPM upgrade path
+- Resolves: rhbz#1695587
 
 * Wed Sep 26 2018 Tomas Orsava <torsava@redhat.com> - 2.7.5-6
 - Use the fully versioned binaries during build
