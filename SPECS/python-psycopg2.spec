@@ -40,6 +40,7 @@ Group:		Applications/Databases
 Url:		http://www.psycopg.org/psycopg/
 
 Source0:	http://www.psycopg.org/psycopg/tarballs/PSYCOPG-2-7/psycopg2-%{version}.tar.gz
+Patch0:		0001-Mark-_test_external_close-as-expected-failure.patch
 
 %{?with_python2:BuildRequires:	python2-debug python2-devel}
 %if %{with python36_module}

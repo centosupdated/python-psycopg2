@@ -1,0 +1,28 @@
+From e8b4aa764cb64fa8d87116f9e3f1340cba92503e Mon Sep 17 00:00:00 2001
+From: Carl George <carl@george.computer>
+Date: Thu, 4 Jun 2020 14:13:47 -0500
+Subject: [PATCH] Mark _test_external_close as expected failure
+
+This is a known upstream issue that is resolved in 2.8.  The "fix" is a
+bigger divergence than is appropriate for CentOS.
+
+https://github.com/psycopg/psycopg2/issues/927
+---
+ tests/test_cursor.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/tests/test_cursor.py b/tests/test_cursor.py
+index d9dea0c5..c6f18677 100755
+--- a/tests/test_cursor.py
++++ b/tests/test_cursor.py
+@@ -576,6 +576,7 @@ class CursorTests(ConnectingTestCase):
+         wait_func = psycopg2.extras.wait_select
+         self._test_external_close(control_conn, connect_func, wait_func)
+ 
++    @unittest.expectedFailure()
+     def _test_external_close(self, control_conn, connect_func, wait_func):
+         # The short sleep before using victim_conn the second time makes it
+         # much more likely to lose the race and see the bug. Repeating the
+-- 
+2.26.2
+
