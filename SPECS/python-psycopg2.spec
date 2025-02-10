@@ -174,7 +174,7 @@ Zope Database Adapter for PostgreSQL, called ZPsycopgDA
 %prep
 %setup -q -n psycopg2-%{version}
 
-%patch 1 -p1
+%patch -P1 -p1
 
 # The patch is applied only for s390 architecture as 
 # on other architectures the test works
